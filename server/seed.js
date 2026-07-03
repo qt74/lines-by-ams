@@ -24,6 +24,8 @@ const IMG = {
   scarf:    'https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=800&q=80',
   gownA:    'https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=800&q=80',
   gownB:    'https://images.unsplash.com/photo-1596783074918-c84cb06531ca?w=800&q=80',
+  gownC:    'https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=800&q=80',
+  gownD:    'https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=800&q=80',
   cover1:   'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1200&q=80',
   cover2:   'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&q=80',
   // Talent portraits
@@ -111,9 +113,9 @@ const SHOPS = [
     paymentMethods: ['cash', 'visa', 'mastercard', 'paypal'],
     products: [
       { name: 'Pearl Constellation Gown', nameAr: 'فستان كوكبة اللؤلؤ', price: 4500, comparePrice: 5800, category: 'Fashion', images: [IMG.gownA], description: 'Off-shoulder mermaid gown with hand-applied pearl and crystal fan beadwork over sheer sleeves. Made to order.' },
-      { name: 'Golden Fan Couture Gown', nameAr: 'فستان المروحة الذهبي', price: 5200, category: 'Fashion', images: [IMG.dress], description: 'Gilded fan-pattern beaded bodice flowing into a finely pleated champagne skirt. A signature atelier piece.' },
+      { name: 'Golden Fan Couture Gown', nameAr: 'فستان المروحة الذهبي', price: 5200, category: 'Fashion', images: [IMG.gownC], description: 'Gilded fan-pattern beaded bodice flowing into a finely pleated champagne skirt. A signature atelier piece.' },
       { name: 'Champagne Cascade Gown', nameAr: 'فستان شامبين المتدفق', price: 4800, category: 'Fashion', images: [IMG.gownB], description: 'Sweetheart beaded bodice with a high front slit and cascading pleated train. Couture, made to measure.' },
-      { name: 'Ruby Starlight Gown', nameAr: 'فستان نجمة الياقوت', price: 6500, category: 'Fashion', images: [IMG.gownA], description: 'Golden lattice beadwork set with ruby-toned gemstones, finished with a dramatic pleated slit skirt.' },
+      { name: 'Ruby Starlight Gown', nameAr: 'فستان نجمة الياقوت', price: 6500, category: 'Fashion', images: [IMG.gownD], description: 'Golden lattice beadwork set with ruby-toned gemstones, finished with a dramatic pleated slit skirt.' },
     ],
   },
   {

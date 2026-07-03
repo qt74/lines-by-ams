@@ -17,6 +17,8 @@ const IMG = {
   scarf:   'https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=800&q=80',
   gownA:   'https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=800&q=80',
   gownB:   'https://images.unsplash.com/photo-1596783074918-c84cb06531ca?w=800&q=80',
+  gownC:   'https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=800&q=80',
+  gownD:   'https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=800&q=80',
 };
 
 const PAY = ['cash', 'apple_pay', 'visa', 'mastercard', 'paypal'];
@@ -30,9 +32,9 @@ const shops = [
     instagram: '@mariam_couture', paymentMethods: PAY,
     products: [
       { _id: 'p-couture-1', name: 'Pearl Constellation Gown', price: 4500, comparePrice: 5800, category: 'Fashion', images: [IMG.gownA], inStock: true, description: 'Off-shoulder mermaid gown with hand-applied pearl and crystal fan beadwork over sheer sleeves. Made to order.' },
-      { _id: 'p-couture-2', name: 'Golden Fan Couture Gown', price: 5200, category: 'Fashion', images: [IMG.dress], inStock: true, description: 'Gilded fan-pattern beaded bodice flowing into a finely pleated champagne skirt.' },
+      { _id: 'p-couture-2', name: 'Golden Fan Couture Gown', price: 5200, category: 'Fashion', images: [IMG.gownC], inStock: true, description: 'Gilded fan-pattern beaded bodice flowing into a finely pleated champagne skirt.' },
       { _id: 'p-couture-3', name: 'Champagne Cascade Gown', price: 4800, category: 'Fashion', images: [IMG.gownB], inStock: true, description: 'Sweetheart beaded bodice with a high front slit and cascading pleated train.' },
-      { _id: 'p-couture-4', name: 'Ruby Starlight Gown', price: 6500, category: 'Fashion', images: [IMG.gownA], inStock: true, description: 'Golden lattice beadwork set with ruby-toned gemstones and a dramatic pleated slit skirt.' },
+      { _id: 'p-couture-4', name: 'Ruby Starlight Gown', price: 6500, category: 'Fashion', images: [IMG.gownD], inStock: true, description: 'Golden lattice beadwork set with ruby-toned gemstones and a dramatic pleated slit skirt.' },
     ],
   },
   {
