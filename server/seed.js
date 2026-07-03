@@ -6,11 +6,25 @@
  * is empty (no shops). Safe to run against a real DB — it never overwrites
  * existing data.
  */
+const fs   = require('fs');
+const path = require('path');
 const User    = require('./models/User');
 const Shop    = require('./models/Shop');
 const Product = require('./models/Product');
 const Agency        = require('./models/Agency');
 const TalentProfile = require('./models/TalentProfile');
+
+// If a product image is a local /designs/*.png path AND the file doesn't
+// actually exist in client/public/designs/, use the hosted `fallback`
+// image instead. This lets the site look polished today, and any time the
+// user drops their real gown sketches into that folder, they auto-appear.
+const DESIGNS_DIR = path.join(__dirname, '..', 'client', 'public', 'designs');
+function resolveImage(localPath, fallback) {
+  if (!localPath || !localPath.startsWith('/designs/')) return localPath || fallback;
+  const filename = localPath.replace(/^\/designs\//, '');
+  const abs = path.join(DESIGNS_DIR, filename);
+  try { fs.accessSync(abs); return localPath; } catch { return fallback; }
+}
 
 const IMG = {
   abaya1:   'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80',
@@ -109,13 +123,19 @@ const SHOPS = [
     description: 'Hand-beaded couture evening gowns, made to order for the modern Gulf woman.',
     descriptionAr: 'فساتين سهرة كوتور مطرزة يدويًا، تُفصّل حسب الطلب للمرأة الخليجية العصرية.',
     whatsapp: '+97455003456', instagram: '@mariam_couture',
-    coverImage: IMG.gownA, isPremium: true,
+    // Uses local /designs/*.png files if the user drops them into
+    // client/public/designs/. Falls back to hosted gown images otherwise
+    // (the checkAndFallback logic lives at the top of seedDatabase()).
+    coverImage: '/designs/couture-1.png',
+    fallbackCoverImage: IMG.gownA,
+    isPremium: true,
     paymentMethods: ['cash', 'visa', 'mastercard', 'paypal'],
     products: [
-      { name: 'Pearl Constellation Gown', nameAr: 'فستان كوكبة اللؤلؤ', price: 4500, comparePrice: 5800, category: 'Fashion', images: [IMG.gownA], description: 'Off-shoulder mermaid gown with hand-applied pearl and crystal fan beadwork over sheer sleeves. Made to order.' },
-      { name: 'Golden Fan Couture Gown', nameAr: 'فستان المروحة الذهبي', price: 5200, category: 'Fashion', images: [IMG.gownC], description: 'Gilded fan-pattern beaded bodice flowing into a finely pleated champagne skirt. A signature atelier piece.' },
-      { name: 'Champagne Cascade Gown', nameAr: 'فستان شامبين المتدفق', price: 4800, category: 'Fashion', images: [IMG.gownB], description: 'Sweetheart beaded bodice with a high front slit and cascading pleated train. Couture, made to measure.' },
-      { name: 'Ruby Starlight Gown', nameAr: 'فستان نجمة الياقوت', price: 6500, category: 'Fashion', images: [IMG.gownD], description: 'Golden lattice beadwork set with ruby-toned gemstones, finished with a dramatic pleated slit skirt.' },
+      { name: 'Pearl Constellation Gown',   nameAr: 'فستان كوكبة اللؤلؤ',    price: 4500, comparePrice: 5800, category: 'Fashion', images: ['/designs/couture-1.png'], fallback: IMG.gownA, description: 'Off-shoulder mermaid gown with hand-applied pearl and crystal fan beadwork over sheer sleeves. Made to order.' },
+      { name: 'Ice Melt Chiffon Gown',       nameAr: 'فستان شيفون آيس ملت',   price: 4900,                    category: 'Fashion', images: ['/designs/couture-2.png'], fallback: IMG.gownB, description: 'Strapless mermaid gown in sheer pleated chiffon (Pantone 11-0604 Ice Melt). Layered chiffon panels flow into a sweeping train.' },
+      { name: 'Golden Fan Couture Gown',    nameAr: 'فستان المروحة الذهبي',  price: 5200,                    category: 'Fashion', images: ['/designs/couture-3.png'], fallback: IMG.gownC, description: 'Gilded fan-pattern beaded bodice flowing into a finely pleated champagne skirt. A signature atelier piece.' },
+      { name: 'Ruby Starlight Gown',         nameAr: 'فستان نجمة الياقوت',    price: 6500,                    category: 'Fashion', images: ['/designs/couture-4.png'], fallback: IMG.gownD, description: 'Golden lattice beadwork set with ruby-toned gemstones, finished with a dramatic pleated slit skirt.' },
+      { name: 'Pearl Cascade Gown',          nameAr: 'فستان اللؤلؤ المتدفق',  price: 5800,                    category: 'Fashion', images: ['/designs/couture-5.png'], fallback: IMG.gownA, description: 'All-over pearl-and-crystal star beadwork with a sweetheart neckline and pleated cascade skirt with front slit.' },
     ],
   },
   {
@@ -194,11 +214,18 @@ async function seedDatabase() {
     // 3) Shops + their products
     let shopCount = 0, prodCount = 0;
     for (const s of SHOPS) {
-      const { products, ...shopData } = s;
+      const { products, fallbackCoverImage, ...shopData } = s;
+      // Resolve shop cover: use local /designs/... if file exists, else fallback
+      if (shopData.coverImage) {
+        shopData.coverImage = resolveImage(shopData.coverImage, fallbackCoverImage);
+      }
       const shop = await Shop.create({ ...shopData, owner: owner._id });
       shopCount++;
       for (const p of products) {
-        await Product.create({ ...p, shop: shop._id, owner: owner._id });
+        const { fallback, ...prodData } = p;
+        // Resolve each product image with its per-product fallback
+        prodData.images = (prodData.images || []).map(img => resolveImage(img, fallback));
+        await Product.create({ ...prodData, shop: shop._id, owner: owner._id });
         prodCount++;
       }
     }

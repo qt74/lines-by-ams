@@ -1,0 +1,22 @@
+HOW TO ADD YOUR COUTURE GOWN IMAGES
+====================================
+
+You have 5 gown sketches to add to Mariam Couture.
+
+STEP 1 — Save each sketch from your device with these exact names,
+into THIS folder (client/public/designs/):
+
+    couture-1.png   ← Pearl Constellation (silver/pearl mermaid)
+    couture-2.png   ← Ice Melt (sheer pleated chiffon, Pantone card)
+    couture-3.png   ← Golden Fan (gold beadwork, pleated skirt)
+    couture-4.png   ← Ruby Starlight (gold + ruby gems, front slit)
+    couture-5.png   ← Pearl Cascade (all-pearl beading, front slit)
+
+(If your files are .jpg or .webp, save them with THAT extension instead,
+then just tell me and I'll update the seed to match — 1 line of code.)
+
+STEP 2 — That's it. In dev, refresh the page. In production (when
+the site is live), just commit the images and push — they'll appear.
+
+The website is already wired to look for these exact filenames. No
+code changes needed on your side.
