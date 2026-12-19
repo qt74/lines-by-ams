@@ -3,7 +3,9 @@
 import os, hashlib, json, urllib.request, urllib.error
 
 SITE_ID   = "9ca8fe0c-4f76-4c79-a3be-1b000619cdd7"
-TOKEN     = "nfc_R61P9JuJGWQqYWVuee85XW1xuEdKy77Rbb43"
+TOKEN     = os.environ.get("NETLIFY_AUTH_TOKEN")
+if not TOKEN:
+    raise SystemExit("Set NETLIFY_AUTH_TOKEN in your environment first (Netlify > User settings > Applications > Personal access tokens).")
 DIST_DIR  = os.path.join(os.path.dirname(__file__), "client", "dist")
 API       = "https://api.netlify.com/api/v1"
 HEADERS   = {
