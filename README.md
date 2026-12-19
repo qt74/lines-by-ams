@@ -45,7 +45,7 @@ npm install
 npm run dev              # http://localhost:5174
 ```
 
-To create an admin account, set `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` and run `npm run seed:admin` in `server/`.
+To create an admin account, set `ADMIN_EMAIL` and `ADMIN_PASS` (and optionally `ADMIN_NAME`) and run `npm run seed:admin` in `server/`. Always set your own password: the script has a built-in default for local use.
 
 The storefront can also run with no backend: build it with `VITE_DEMO=true` (this is how the GitHub Pages showcase is built).
 
